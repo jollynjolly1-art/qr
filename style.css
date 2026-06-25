@@ -1,0 +1,286 @@
+/* 기본 스타일 초기화 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --text-primary: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent-color: #8b5cf6;
+    --accent-hover: #7c3aed;
+    --accent-gradient: linear-gradient(135deg, #6366f1, #a855f7);
+    --card-bg: rgba(30, 41, 59, 0.7);
+    --card-border: rgba(255, 255, 255, 0.08);
+    --card-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    --neon-glow: 0 0 20px rgba(139, 92, 246, 0.4);
+    --font-outfit: 'Outfit', sans-serif;
+    --font-kr: 'Noto Sans KR', sans-serif;
+}
+
+body {
+    font-family: var(--font-kr);
+    background-color: var(--bg-primary);
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(168, 85, 247, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 50% 50%, rgba(15, 23, 42, 1) 0%, rgba(15, 23, 42, 0.95) 100%);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* 앱 전체 래퍼 */
+.app-wrapper {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100%;
+}
+
+/* 상단 헤더 스타일 */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    height: 80px;
+    border-bottom: 1px solid var(--card-border);
+    backdrop-filter: blur(10px);
+    z-index: 10;
+}
+
+.app-logo {
+    height: 40px;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 8px rgba(99, 102, 241, 0.3));
+    transition: transform 0.3s ease;
+}
+
+.app-logo:hover {
+    transform: scale(1.05);
+}
+
+.site-title {
+    font-family: var(--font-outfit);
+    font-weight: 800;
+    font-size: 1.6rem;
+    letter-spacing: 2px;
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+/* 메인 영역 */
+.app-main {
+    flex: 1;
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* URL 입력 카드 */
+.input-card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 600px;
+    padding: 10px;
+    border-radius: 50px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    box-shadow: var(--card-shadow);
+    backdrop-filter: blur(20px);
+    transition: all 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+    z-index: 5;
+}
+
+/* 입력창이 하단으로 내려간 상태 */
+.input-card.shifted {
+    top: calc(100% - 90px);
+    max-width: 500px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.qr-form {
+    width: 100%;
+}
+
+.input-group {
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.input-group input[type="url"] {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    padding: 15px 25px;
+    color: var(--text-primary);
+    font-size: 1.05rem;
+    font-family: var(--font-kr);
+    transition: all 0.3s ease;
+}
+
+.input-group input[type="url"]::placeholder {
+    color: var(--text-muted);
+}
+
+.input-group button[type="submit"] {
+    background: var(--accent-gradient);
+    border: none;
+    outline: none;
+    color: white;
+    padding: 14px 32px;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+}
+
+.input-group button[type="submit"]:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--neon-glow);
+    filter: brightness(1.1);
+}
+
+.input-group button[type="submit"]:active {
+    transform: translateY(1px);
+}
+
+/* QR 코드 카드 */
+.qr-card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -55%) scale(0.8);
+    opacity: 0;
+    pointer-events: none;
+    padding: 30px;
+    border-radius: 24px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    box-shadow: var(--card-shadow);
+    backdrop-filter: blur(25px);
+    transition: all 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* QR 코드 활성화 상태 */
+.qr-card.active {
+    opacity: 1;
+    transform: translate(-50%, -58%) scale(1);
+    pointer-events: auto;
+}
+
+.qr-wrapper {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    background-color: #ffffff;
+    padding: 20px;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.qr-wrapper:hover {
+    transform: scale(1.03);
+    box-shadow: var(--neon-glow), 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+/* 생성되는 QR 이미지 */
+#qrcode img, #qrcode canvas {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* QR 마우스 오버 시 오버레이 */
+.qr-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.85);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    backdrop-filter: blur(4px);
+}
+
+.qr-wrapper:hover .qr-overlay {
+    opacity: 1;
+}
+
+.download-icon {
+    width: 48px;
+    height: 48px;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+    transform: translateY(10px);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.qr-wrapper:hover .download-icon {
+    transform: translateY(0);
+}
+
+.qr-overlay span {
+    font-family: var(--font-kr);
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    letter-spacing: 0.5px;
+}
+
+/* 반응형 스타일 */
+@media (max-width: 768px) {
+    .app-header {
+        padding: 15px 20px;
+    }
+    
+    .site-title {
+        font-size: 1.3rem;
+    }
+    
+    .input-card {
+        width: 92%;
+    }
+    
+    .input-card.shifted {
+        top: calc(100% - 80px);
+        width: 92%;
+    }
+    
+    .input-group input[type="url"] {
+        padding: 12px 15px;
+        font-size: 0.95rem;
+    }
+    
+    .input-group button[type="submit"] {
+        padding: 11px 22px;
+        font-size: 0.9rem;
+    }
+    
+    .qr-card {
+        padding: 20px;
+    }
+}

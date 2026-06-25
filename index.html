@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMART QR - 스마트한 QR 코드 생성기</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-wrapper">
+        <!-- 상단 헤더 영역 -->
+        <header class="app-header">
+            <div class="header-left">
+                <img src="logo.png" alt="SMART QR Logo" class="app-logo" id="logoImage">
+            </div>
+            <div class="header-right">
+                <span class="site-title">SMART QR</span>
+            </div>
+        </header>
+
+        <!-- 메인 콘텐츠 영역 -->
+        <main class="app-main">
+            <!-- QR 코드 결과 카드 (초기 비활성화) -->
+            <div class="qr-card" id="qrCard">
+                <div class="qr-wrapper" id="qrWrapper" title="클릭하면 JPG로 다운로드합니다.">
+                    <div id="qrcode"></div>
+                    <div class="qr-overlay">
+                        <svg class="download-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        <span>JPG 다운로드</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- URL 입력 카드 (기본 중앙 위치) -->
+            <div class="input-card" id="inputCard">
+                <form id="qrForm" class="qr-form" onsubmit="return false;">
+                    <div class="input-group">
+                        <input type="url" id="urlInput" placeholder="여기에 URL을 입력하세요 (예: https://example.com)" required autocomplete="off">
+                        <button type="submit" id="submitBtn">확인</button>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <!-- QR Code 라이브러리 (node-qrcode CDN) -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+    <!-- 메인 Javascript -->
+    <script src="app.js"></script>
+</body>
+</html>
